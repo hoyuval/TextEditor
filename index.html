@@ -307,8 +307,8 @@
                         <tr><td>Standard Space</td><td class="text-center"><span class="vis-legend-icon">·</span></td><td>Standard whitespace</td><td></td></tr>
                         <tr><td>RLM</td><td class="text-center"><span class="legend-stamp">RLM</span></td><td>Right-to-Left Mark</td><td><kbd>Ctrl/⌘</kbd> + <kbd>]</kbd></td></tr>
                         <tr><td>LRM</td><td class="text-center"><span class="legend-stamp">LRM</span></td><td>Left-to-Right Mark</td><td><kbd>Ctrl/⌘</kbd> + <kbd>[</kbd></td></tr>
-                        <tr><td>RLE</td><td class="text-center"><span class="legend-stamp">RLE</span></td><td>Right-to-Left Embedding</td><td><kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>]</kbd></td></tr>
-                        <tr><td>LRE</td><td class="text-center"><span class="legend-stamp">LRE</span></td><td>Left-to-Right Embedding</td><td><kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>[</kbd></td></tr>
+                        <tr><td>RLE</td><td class="text-center"><span class="legend-stamp">RLE</span></td><td>Right-to-Left Embedding</td><td><kbd>Ctrl/⌘</kbd> + <kbd>Alt</kbd> + <kbd>X</kbd> / <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>]</kbd></td></tr>
+                        <tr><td>LRE</td><td class="text-center"><span class="legend-stamp">LRE</span></td><td>Left-to-Right Embedding</td><td><kbd>Ctrl/⌘</kbd> + <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> / <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>[</kbd></td></tr>
                         <tr><td>NBSP</td><td class="text-center text-xl leading-none"><span class="vis-legend-icon">∘</span></td><td>Non-breaking Space</td><td></td></tr>
                         <tr><td>Tab</td><td class="text-center"><span class="vis-legend-icon">→</span></td><td>Tabulation character</td><td></td></tr>
                         <tr><td>Line Break</td><td class="text-center"><span class="vis-legend-icon">¶</span></td><td>Literal line break</td><td><kbd>Enter</kbd></td></tr>
@@ -3099,6 +3099,11 @@
                 return;
             }
             if (cmd) {
+                if (e.altKey && e.code === 'KeyX') {
+                    e.preventDefault();
+                    insertLogicalTextAtSelection(activeInput, e.shiftKey ? '\u202A' : '\u202B');
+                    return;
+                }
                 if (e.code === 'BracketRight') {
                     e.preventDefault();
                     insertLogicalTextAtSelection(activeInput, e.shiftKey ? '\u202B' : '\u200F');
